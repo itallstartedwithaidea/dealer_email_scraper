@@ -2,7 +2,7 @@
 
 A powerful Node.js command-line tool that intelligently scrapes dealership websites for staff contact information and automatically populates Google Sheets with comprehensive contact details including names, titles, phone numbers, and departments.
 
-![GitHub](https://img.shields.io/github/license/yourusername/dealership-email-scraper)
+![GitHub](https://img.shields.io/github/license/itallstartedwithaidea/dealer_email_scraper)
 ![Node.js](https://img.shields.io/badge/node-%3E%3D14.0.0-brightgreen)
 ![Google Sheets](https://img.shields.io/badge/Google%20Sheets-API%20v4-blue)
 
@@ -40,7 +40,7 @@ dealership.com,"Britten Battisti","Service Advisor",britten.battisti@dealership.
 
 ### 1. Install
 ```bash
-git clone https://github.com/yourusername/dealership-email-scraper.git
+git clone https://github.com/itallstartedwithaidea/dealer_email_scraper.git
 cd dealership-email-scraper
 npm install
 ```
