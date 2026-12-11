@@ -220,7 +220,8 @@ class ScraperTester {
     results.domainAccess = await this.testDomainListAccess();
     
     // Test 5: Single Domain Scraping (optional)
-    const { runDomainTest } = await import('inquirer').then(inquirer => 
+    // Only ask when someone is there to answer, so `npm test` also works in scripts
+    const { runDomainTest } = !process.stdin.isTTY ? { runDomainTest: false } : await import('inquirer').then(inquirer => 
       inquirer.default.prompt([{
         type: 'confirm',
         name: 'runDomainTest',
@@ -268,6 +269,7 @@ class ScraperTester {
     } else {
       console.log(chalk.bold.yellow('⚠️ Some tests failed. Please check the issues above.'));
       console.log(chalk.blue('🔧 Run: npm run setup'));
+      process.exitCode = 1;
     }
     
     console.log(chalk.gray('\n💡 Tip: Re-run tests anytime with: npm test\n'));
@@ -277,7 +279,10 @@ class ScraperTester {
 // Run tests if this file is executed directly
 if (import.meta.url === `file://${process.argv[1]}`) {
   const tester = new ScraperTester();
-  tester.runAllTests().catch(error => {
+  const run = process.argv.includes('--live')
+    ? tester.testSingleDomain().then(ok => { if (!ok) process.exitCode = 1; })
+    : tester.runAllTests();
+  run.catch(error => {
     console.error(chalk.red('\n❌ Test suite error:', error.message));
     process.exit(1);
   });

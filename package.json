@@ -8,7 +8,7 @@
     "start": "node run-production.js",
     "setup": "npm install && node setup.js",
     "test": "node test.js",
-    "test-single": "node test-live-updates.js",
+    "test-single": "node test.js --live",
     "production": "node run-production.js",
     "clean": "rm -f scraper-*.log scraped_emails.csv"
   },
@@ -22,7 +22,7 @@
     "inquirer": "^9.2.11"
   },
   "engines": {
-    "node": ">=14.0.0"
+    "node": ">=18.0.0"
   },
   "keywords": [
     "scraper",
@@ -42,10 +42,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/dealership-email-scraper.git"
+    "url": "https://github.com/itallstartedwithaidea/dealer_email_scraper.git"
   },
   "bugs": {
-    "url": "https://github.com/yourusername/dealership-email-scraper/issues"
+    "url": "https://github.com/itallstartedwithaidea/dealer_email_scraper/issues"
   },
-  "homepage": "https://github.com/yourusername/dealership-email-scraper#readme"
+  "homepage": "https://github.com/itallstartedwithaidea/dealer_email_scraper#readme"
 }

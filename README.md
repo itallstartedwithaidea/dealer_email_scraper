@@ -141,7 +141,7 @@ MIT License - See [LICENSE](LICENSE) for details.
 
 ## 🤝 Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for development guidelines.
+Open an issue or a pull request on [GitHub](https://github.com/itallstartedwithaidea/dealer_email_scraper).
 
 ## 🆘 Support
 
